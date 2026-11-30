@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="430" fill="#ffffff"/>
+  <text x="512" y="755"
+        text-anchor="middle"
+        font-family="Times New Roman, Times, Georgia, serif"
+        font-size="650"
+        font-weight="700"
+        fill="#4f39f6">E</text>
+</svg>
