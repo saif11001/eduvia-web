@@ -1,9 +1,162 @@
-function Navbar() {
+import { BookOpenIcon, CompassIcon, LayoutDashboardIcon, LogOutIcon } from "lucide-react";
+import React, { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+
+const Navbar = () => {
+    const [user, setUser] = React.useState({
+        name: "John Doe",
+        email: "john@example.com",
+        role: "instructor",
+    });
+    const [open, setOpen] = React.useState(false);
+    const menuRef = React.useRef<HTMLDivElement>(null);
+    const pathName = useLocation();
+
+    // Close dropdown when clicking outside
+    React.useEffect(() => {
+        const close = (e: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(e.target as Node)
+            ) {
+                setOpen(false);
+            }
+        };
+
+        if (open) document.addEventListener('mousedown', close);
+
+        return () => {
+            document.removeEventListener("mousedown", close);
+        };
+    }, [open]);
+
+    useEffect(() => setOpen(false), [pathName])
+
+    const isInstructor = user?.role === "instructor" || user?.role === "admin";
+
+    const navLink = (path: string, label: string) => {
+        return (
+            <Link
+                to={path}
+                className="nav-link"
+            >
+                {label}
+            </Link>
+        );
+    };
+
     return (
-        <div>
-            Navbar
-        </div>
-    )
+        <header className="sticky top-0 z-40 w-full bg-white border-b border-zinc-200">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+                {/* Logo */}
+                <Link
+                    to="/"
+                    className="flex items-center gap-3 text-2xl font-medium"
+                >
+                    <img
+                        className="h-7"
+                        src="/logo.svg"
+                        alt="Logo"
+                    />
+                    <p>Eduvia</p>
+                </Link>
+
+                {/* Navigation */}
+                {user && (
+                    <nav className="hidden sm:flex items-center gap-1">
+                        {navLink("/courses", "Courses")}
+                        {navLink("/my-learning", "My Learning")}
+                        {isInstructor && navLink("/instructor", "Instructor")}
+                    </nav>
+                )}
+
+                {/* Right Side */}
+                <div className="flex items-center gap-2">
+
+                    {user ? (
+                        <div
+                            ref={menuRef}
+                            className="relative"
+                        >
+                            {/* Avatar */}
+                            <button
+                                type="button"
+                                onClick={() => setOpen(!open)}
+                                className="w-9 h-9 rounded-full bg-zinc-900 text-white flex items-center justify-center text-sm font-medium hover:bg-zinc-800 transition-colors"
+                                aria-label="User menu"
+                            >
+                                {user.name?.charAt(0).toUpperCase() || "U"}
+                            </button>
+
+                            {/* Dropdown */}
+                            {open && (
+                                <div className="dropdown-menu">
+
+                                    {/* User Information */}
+                                    <div className="px-4 py-3 border-b border-zinc-100">
+                                        <p className="text-sm font-semibold text-zinc-900 truncate">
+                                            {user.name}
+                                        </p>
+
+                                        <p className="text-xs text-zinc-400 truncate mt-0.5">
+                                            {user.email}
+                                        </p>
+                                    </div>
+
+                                    {/* Menu Items */}
+                                    <div className="p-1.5">
+                                        <Link to={"/courses"} className="sm:hidden dropdown-item">
+                                            <CompassIcon className="w-3.5 h-3.5 text-secondary/45" />
+                                            Courses
+                                        </Link>
+                                        <Link to={"/my-learning"} className="sm:hidden dropdown-item">
+                                            <BookOpenIcon className="w-3.5 h-3.5 text-secondary/45" />
+                                            My Learning
+                                        </Link>
+                                        {isInstructor && (
+                                            <Link to={"/instructor"} className="sm:hidden dropdown-item">
+                                                <LayoutDashboardIcon className="w-3.5 h-3.5 text-secondary/45" />
+                                                Instructor Panel
+                                            </Link>
+                                        )}
+                                    </div>
+
+                                    {/* Sign Out */}
+                                    <div className="p-1.5 border-t border-zinc-100">
+                                        <button
+                                            type="button"
+                                            className="dropdown-item-danger"
+                                        >
+                                            <LogOutIcon className="w-3.5 h-3.5 text-rose-500" />
+
+                                            <span>Sign Out</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <>
+                            {/* Sign In */}
+                            <button
+                                type="button"
+                                className="px-3 py-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 transition-colors"
+                            >
+                                Sign In
+                            </button>
+
+                            {/* Get Started */}
+                            <button
+                                type="button"
+                                className="btn-primary-sm"
+                            >
+                                Get Started
+                            </button>
+                        </>
+                    )}
+                </div>
+            </div>
+        </header>
+    );
 }
 
 export default Navbar
