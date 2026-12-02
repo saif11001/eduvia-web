@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>E Logo</title>
+  <circle cx="512" cy="512" r="430" fill="#4f39f6"/>
+  <path fill="#ffffff" d="M305 295h415v110H605c-9-50-35-68-80-68h-60v141h55c37 0 52-23 58-55h22v178h-22c-6-32-21-55-58-55h-55v141h67c49 0 75-27 88-79h110l-16 121H305v-29c46-9 60-31 60-69V393c0-38-14-60-60-69z"/>
+</svg>
