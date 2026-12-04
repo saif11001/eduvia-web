@@ -188,7 +188,9 @@ const CourseDetails = () => {
 
     useEffect(() => {
         const fetchCourse = async () => {
-            setCourse(DUMMY_COURSES.filter((c) => c._id === id)[0]);
+            const found = DUMMY_COURSES.find((c) => c._id === id) as CourseDetailData | undefined;
+            setCourse(found ?? null);
+            setIsEnrolled(Boolean(user && found?.enrolledStudents?.includes(user._id)));
             setLoading(false);
         };
 
@@ -226,7 +228,7 @@ const CourseDetails = () => {
         return (
             <div className="max-w-7xl mx-auto px-4 py-20 text-center">
                 <h2 className="text-lg font-semibold mb-2">Course not found</h2>
-                <Link to="/" className="text-xs font-medium text-primary hover:underline">
+                <Link to="/courses" className="text-xs font-medium text-primary hover:underline">
                     Back to Catalog
                 </Link>
             </div>
