@@ -45,9 +45,9 @@ const FaqSection = () => {
                             FAQ'S
                         </p>
 
-                        <h1 className="text-3xl font-medium text-zinc-800">
+                        <h2 className="text-3xl font-medium text-zinc-800">
                             Everything you need to know
-                        </h1>
+                        </h2>
                     </div>
 
                     <div className="space-y-4">
