@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import { XIcon } from "lucide-react";
+import VideoPlayer from "../VideoPlayer";
+import type { PreviewVideo } from "../../types/course";
 
 interface CoursePreviewModalProps {
-    previewVideo: { title: string; url: string } | null;
+    previewVideo: PreviewVideo | null;
     onClose: () => void;
 }
 
@@ -29,23 +31,23 @@ const CoursePreviewModal = ({ previewVideo, onClose }: CoursePreviewModalProps) 
     if (!previewVideo) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60" role="presentation" >
-            <div role="dialog" aria-modal="true" aria-labelledby="preview-title" className="relative w-full max-w-3xl rounded-xl bg-white overflow-hidden border border-zinc-200" >
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60" role="presentation">
+            <div role="dialog" aria-modal="true" aria-labelledby="preview-title" className="relative w-full max-w-3xl rounded-xl bg-white overflow-hidden border border-zinc-200">
                 <div className="flex items-center justify-between p-3.5 border-b border-zinc-100 bg-[#f8fafc]">
                     <span id="preview-title" className="text-xs font-semibold text-secondary">
                         {previewVideo.title}
                     </span>
-                    <button ref={closeRef} type="button" onClick={onClose} aria-label="Close preview" className="btn-icon-subtle" >
+                    <button ref={closeRef} type="button" onClick={onClose} aria-label="Close preview" className="btn-icon-subtle">
                         <XIcon className="size-4" />
                     </button>
                 </div>
 
                 <div className="aspect-video bg-black">
-                    <video src={previewVideo.url} controls autoPlay className="w-full h-full object-contain" />
+                    <VideoPlayer url={previewVideo.url} title={previewVideo.title} autoPlay />
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default CoursePreviewModal
+export default CoursePreviewModal;

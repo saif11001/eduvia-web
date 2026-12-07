@@ -1,32 +1,11 @@
 import { CheckIcon, PlayIcon } from "lucide-react";
-
-export interface Lecture {
-    _id: string;
-    title: string;
-    videoUrl: string;
-    duration?: string;
-    freePreview: boolean;
-}
-
-export interface CourseDetailData {
-    _id: string;
-    title: string;
-    description: string;
-    category: string;
-    level: string;
-    price: number;
-    thumbnail: string;
-    instructorName: string;
-    lectures: Lecture[];
-    enrolledStudents: string[];
-}
+import type { CourseDetail, PreviewVideo } from "../../types/course";
 
 interface CourseEnrollCardProps {
-    course: CourseDetailData;
-    isEnrolled: boolean;
+    course: CourseDetail;
     enrolling: boolean;
     onEnroll: () => void;
-    onPreview: (video: { title: string; url: string }) => void;
+    onPreview: (video: PreviewVideo) => void;
 }
 
 const DUMMY_FEATURES = [
@@ -37,23 +16,27 @@ const DUMMY_FEATURES = [
     "Downloadable resources",
 ];
 
-const CourseEnrollCard = ({ course, isEnrolled, enrolling, onEnroll, onPreview }: CourseEnrollCardProps) => {
-    const hasFreePreview = course.lectures?.some((l) => l.freePreview);
+const CourseEnrollCard = ({ course, enrolling, onEnroll, onPreview }: CourseEnrollCardProps) => {
+    const firstPreview = course.sections
+        .flatMap((section) => section.lectures)
+        .find((lecture) => lecture.freePreview && lecture.videoUrl);
+
+    const buttonLabel = enrolling
+        ? "Processing..."
+        : course.isOwner
+            ? "Manage Course"
+            : course.isEnrolled
+                ? "Go to Classroom"
+                : course.price === 0
+                    ? "Enroll for Free"
+                    : "Enroll Now";
 
     return (
         <div className="bg-white rounded-xl border border-zinc-200 ">
             <div className="relative aspect-video rounded-t-lg overflow-hidden bg-secondary/5 group">
-                <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />
-                {hasFreePreview && (
-                    <button className="video-overlay-btn" title="Watch Free Preview" onClick={() => {
-                        const firstPreview = course.lectures.find((l) => l.freePreview)
-                        if (firstPreview) {
-                            onPreview({
-                                title: firstPreview.title,
-                                url: firstPreview.videoUrl,
-                            })
-                        }
-                    }}>
+                {course.thumbnail && <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />}
+                {firstPreview && (
+                    <button className="video-overlay-btn" title="Watch Free Preview" onClick={() => onPreview({ title: firstPreview.title, url: firstPreview.videoUrl! })}>
                         <div className="play-circle">
                             <PlayIcon className="size-4 fill-primary text-primary" />
                         </div>
@@ -67,12 +50,12 @@ const CourseEnrollCard = ({ course, isEnrolled, enrolling, onEnroll, onPreview }
                 </div>
 
                 <button onClick={onEnroll} disabled={enrolling} className="btn-enroll">
-                    {enrolling ? "Processing..." : isEnrolled ? "Go to Classroom" : course.price === 0 ? "Enroll for Free" : "Enroll Now"}
+                    {buttonLabel}
                 </button>
 
                 <ul className="mt-4 space-y-2 text-xs text-secondary/80">
-                    {DUMMY_FEATURES.map((text, idx) => (
-                        <li key={idx} className="flex items-center gap-2">
+                    {DUMMY_FEATURES.map((text) => (
+                        <li key={text} className="flex items-center gap-2">
                             <CheckIcon className="w-3.5 h-3.5 text-primary" />
                             {text}
                         </li>
@@ -80,7 +63,7 @@ const CourseEnrollCard = ({ course, isEnrolled, enrolling, onEnroll, onPreview }
                 </ul>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default CourseEnrollCard
+export default CourseEnrollCard;
