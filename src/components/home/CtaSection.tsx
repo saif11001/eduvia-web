@@ -1,6 +1,10 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
+import { useAuthStore } from "../../stores/useAuthStore";
 
 const CtaSection = () => {
+    const user = useAuthStore((s) => s.user);
+    const openModal = useAuthStore((s) => s.openModal);
+
     return (
         <>
 
@@ -15,9 +19,11 @@ const CtaSection = () => {
                     <h2 className="text-[42px] font-medium leading-tight text-white mb-2">Ready to start learning?</h2>
                     <p className="text-sm md:text-base text-zinc-200 mb-6 mx-auto">Pick any course from our curriculum and begin watching immediately. All lessons are free with no subscriptions required.</p>
                     <div className="flex items-center gap-3.5">
-                        <button className="px-6 py-2.5 rounded-full bg-white text-zinc-800 text-sm font-medium hover:bg-zinc-100 transition-colors cursor-pointer">
-                            Sign In
-                        </button>
+                        {!user && (
+                            <button onClick={() => openModal("login")} className="px-6 py-2.5 rounded-full bg-white text-zinc-800 text-sm font-medium hover:bg-zinc-100 transition-colors cursor-pointer">
+                                Sign In
+                            </button>
+                        )}
                         <Link to="/courses" className="px-6 py-2.5 rounded-full border border-white/50 text-gray-50 text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer">
                             Explore Courses
                         </Link>

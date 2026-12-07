@@ -5,6 +5,7 @@ import { ArrowLeftIcon, BookOpenIcon, UsersIcon } from "lucide-react";
 import CourseCurriculumList from "../components/course/CourseCurriculumList";
 import CourseEnrollCard from "../components/course/CourseEnrollCard";
 import CoursePreviewModal from "../components/course/CoursePreviewModal";
+import { useAuthStore } from "../stores/useAuthStore";
 
 const DUMMY_COURSES: CourseDetailData[] = [
     {
@@ -174,12 +175,8 @@ const DUMMY_COURSES: CourseDetailData[] = [
 const CourseDetails = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
-    const [user, setUser] = useState({
-        _id: "1",
-        name: "John Doe",
-        email: "john@example.com",
-        role: "instructor",
-    });
+    const user = useAuthStore((s) => s.user);
+    const openModal = useAuthStore((s) => s.openModal);
     const [course, setCourse] = useState<CourseDetailData | null>(null);
     const [isEnrolled, setIsEnrolled] = useState(false);
     const [loading, setLoading] = useState(true);
@@ -190,7 +187,7 @@ const CourseDetails = () => {
         const fetchCourse = async () => {
             const found = DUMMY_COURSES.find((c) => c._id === id) as CourseDetailData | undefined;
             setCourse(found ?? null);
-            setIsEnrolled(Boolean(user && found?.enrolledStudents?.includes(user._id)));
+            setIsEnrolled(Boolean(user && found?.enrolledStudents?.includes(user.id)));
             setLoading(false);
         };
 
@@ -199,6 +196,7 @@ const CourseDetails = () => {
 
     const handleEnroll = async () => {
         if (!user) {
+            openModal("login");
             return;
         }
 

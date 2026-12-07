@@ -11,7 +11,7 @@
     color-scheme: light;
 }
 
-ء html {
+html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -133,7 +133,7 @@ button:hover {
 
 /* --- Inputs / Form fields --- */
 .input-icon {
-    @apply w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+    @apply w-full pl-9 pr-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-sm text-secondary placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
 }
 
 .field-input {

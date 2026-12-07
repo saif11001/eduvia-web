@@ -3,14 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import type { CourseData } from "../components/CourseCard";
 import { BookOpenIcon, SearchIcon } from "lucide-react";
 import CourseCard from "../components/CourseCard";
+import { useAuthStore } from "../stores/useAuthStore";
 
 const Courses = () => {
-    const [user] = useState({
-        _id: "1",
-        name: "John Doe",
-        email: "john@example.com",
-        role: "instructor",
-    });
+    const user = useAuthStore((s) => s.user);
     const [searchParams, setSearchParams] = useSearchParams();
     const [courses, setCourses] = useState<CourseData[]>([]);
     const [allCourses, setAllCourses] = useState<CourseData[]>([]);
@@ -210,7 +206,7 @@ const Courses = () => {
                 ) : courses.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {courses.map((course) => (
-                            <CourseCard key={course._id} course={course} isEnrolled={Boolean(user && course.enrolledStudents?.includes(user._id))} />
+                            <CourseCard key={course._id} course={course} isEnrolled={Boolean(user && course.enrolledStudents?.includes(user.id))} />
                         ))}
                     </div>
                 ) : (

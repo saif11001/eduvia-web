@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import type { CourseDetailData } from "../components/course/CourseEnrollCard";
+import { useAuthStore } from "../stores/useAuthStore";
 
 interface Lecture {
     _id: string;
@@ -190,12 +191,7 @@ const CoursePlayer = () => {
     const { id } = useParams<{ id: string }>();
     const [searchParams, setSearchParams] = useSearchParams()
     const navigate = useNavigate();
-    const [user] = useState({
-        _id: "1",
-        name: "John Doe",
-        email: "john@example.com",
-        role: "instructor",
-    });
+    const user = useAuthStore((s) => s.user);
     const [course, setCourse] = useState<CourseData | null>(null);
     const [currentLectureIndex, setCurrentLectureIndex] = useState(0);
     const [completedLectures, setcompletedLectures] = useState<string[]>([]);

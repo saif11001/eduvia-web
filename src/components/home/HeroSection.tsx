@@ -1,7 +1,10 @@
 import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../stores/useAuthStore";
 
 const HeroSection = () => {
     const navigate = useNavigate();
+    const user = useAuthStore((s) => s.user);
+    const openModal = useAuthStore((s) => s.openModal);
 
     return (
         <section
@@ -29,6 +32,7 @@ const HeroSection = () => {
 
                     <div className="flex items-center gap-4 mt-6 max-md:justify-center">
                         <button
+                            onClick={() => (user ? navigate("/courses") : openModal("register"))}
                             className="px-8 py-3 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 transition-all"
                             type="button"
                         >
