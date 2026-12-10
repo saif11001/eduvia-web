@@ -32,6 +32,7 @@ interface AuthState {
     openModal: (mode?: AuthModalMode) => void;
     closeModal: () => void;
     setModalMode: (mode: AuthModalMode) => void;
+    setUser: (user: User) => void;
 }
 
 export const useAuthStore = create<AuthState>()((set) => ({
@@ -101,6 +102,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
     openModal: (mode = "login") => set({ modalOpen: true, modalMode: mode }),
     closeModal: () => set({ modalOpen: false }),
     setModalMode: (mode) => set({ modalMode: mode }),
+    setUser: (user) => set({ user }),
 }));
 
 setUnauthorizedHandler(() => useAuthStore.setState({ user: null }));

@@ -14,3 +14,14 @@ export interface User {
     createdAt: string;
     updatedAt: string;
 }
+
+export interface InstructorProfile {
+    id: string;
+    headline: string | null;
+    about: string | null;
+    expertise: string | null;
+    website: string | null;
+    linkedin: string | null;
+    twitter: string | null;
+    youtube: string | null;
+}

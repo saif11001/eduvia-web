@@ -14,6 +14,7 @@ import AuthModal from "./components/AuthModal"
 import ProtectedRoute from "./components/ProtectedRoute"
 import ResetPassword from "./pages/ResetPassword"
 import { useAuthStore } from "./stores/useAuthStore"
+import Profile from "./pages/Profile"
 
 const App = () => {
   const location = useLocation();
@@ -51,6 +52,7 @@ const App = () => {
           <Route path="/instructor" element={<ProtectedRoute roles={["INSTRUCTOR", "ADMIN"]}><InstructorPanel /></ProtectedRoute>} />
           <Route path="/instructor/editor" element={<ProtectedRoute roles={["INSTRUCTOR", "ADMIN"]}><CourseEditor /></ProtectedRoute>} />
           <Route path="/instructor/editor/:id" element={<ProtectedRoute roles={["INSTRUCTOR", "ADMIN"]}><CourseEditor /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         </Routes>
       </main>
       {
