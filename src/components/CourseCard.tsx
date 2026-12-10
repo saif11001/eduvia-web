@@ -1,6 +1,7 @@
 import { BookOpenIcon, StarIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CourseSummary } from "../types/course";
+import CourseThumbnail from "./course/CourseThumbnail";
 
 interface CourseCardProps {
     course: CourseSummary;
@@ -16,9 +17,12 @@ const CourseCard = ({ course }: CourseCardProps) => {
                 <div>
                     {/* Thumbnail Header */}
                     <div className="relative aspect-video w-full overflow-hidden bg-secondary/5">
-                        {course.thumbnail && (
-                            <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
-                        )}
+                        <CourseThumbnail
+                            src={course.thumbnail}
+                            title={course.title}
+                            category={course.category}
+                            className="group-hover:scale-[1.02] transition duration-300"
+                        />
                         <div className="absolute top-3 right-3">
                             <span className="px-2 py-0.5 text-[10px] font-medium rounded-full bg-zinc-50 text-secondary/80 border border-zinc-100">
                                 {course.category}

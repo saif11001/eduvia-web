@@ -1,5 +1,6 @@
 import { CheckIcon, PlayIcon } from "lucide-react";
 import type { CourseDetail, PreviewVideo } from "../../types/course";
+import CourseThumbnail from "./CourseThumbnail";
 
 interface CourseEnrollCardProps {
     course: CourseDetail;
@@ -34,7 +35,7 @@ const CourseEnrollCard = ({ course, enrolling, onEnroll, onPreview }: CourseEnro
     return (
         <div className="bg-white rounded-xl border border-zinc-200 ">
             <div className="relative aspect-video rounded-t-lg overflow-hidden bg-secondary/5 group">
-                {course.thumbnail && <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />}
+                <CourseThumbnail src={course.thumbnail} title={course.title} category={course.category} />
                 {firstPreview && (
                     <button className="video-overlay-btn" title="Watch Free Preview" onClick={() => onPreview({ title: firstPreview.title, url: firstPreview.videoUrl! })}>
                         <div className="play-circle">

@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { BookOpenIcon, LayersIcon, PencilIcon, PlusIcon, Trash2Icon, UsersIcon } from "lucide-react";
 import { api, getApiError } from "../lib/api";
 import type { InstructorCourseSummary } from "../types/course";
+import CourseThumbnail from "../components/course/CourseThumbnail";
 
 const InstructorPanel = () => {
     const [courses, setCourses] = useState<InstructorCourseSummary[]>([]);
@@ -83,7 +84,7 @@ const InstructorPanel = () => {
                             {courses.map((course) => (
                                 <div key={course.id} className="flex items-center gap-4 p-4 rounded-xl border border-zinc-200 hover:border-zinc-300 transition">
                                     <div className="hidden sm:block w-32 aspect-video rounded-lg bg-secondary/5 overflow-hidden shrink-0">
-                                        {course.thumbnail && <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />}
+                                        <CourseThumbnail src={course.thumbnail} title={course.title} category={course.category} />
                                     </div>
 
                                     <div className="flex-1 min-w-0">

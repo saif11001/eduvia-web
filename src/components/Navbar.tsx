@@ -30,30 +30,29 @@ const Navbar = () => {
     // Close dropdown when clicking outside
     React.useEffect(() => {
         const close = (e: MouseEvent) => {
-            if (menuRef.current && !menuRef.current.contains(e.target as Node)
-            ) {
+            if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
                 setOpen(false);
             }
         };
 
-        if (open) document.addEventListener('mousedown', close);
+        if (open) document.addEventListener("mousedown", close);
 
         return () => {
             document.removeEventListener("mousedown", close);
         };
     }, [open]);
 
-    const isInstructor = user?.role === "INSTRUCTOR";
     const fullName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
 
-    // الروابط حسب حالة المستخدم: زائر، طالب، مدرس
-    const navItems: NavItem[] = [
-        { to: "/courses", label: "Courses", icon: CompassIcon },
-        ...(isInstructor
+    // الزائر: مفيش روابط. المدرس: Instructor بس. الطالب: Courses و My Learning. الأدمن: Courses.
+    const navItems: NavItem[] = !user
+        ? []
+        : user.role === "INSTRUCTOR"
             ? [{ to: "/instructor", label: "Instructor", mobileLabel: "Instructor Panel", icon: LayoutDashboardIcon }]
-            : []),
-        ...(user ? [{ to: "/my-learning", label: "My Learning", icon: BookOpenIcon }] : []),
-    ];
+            : [
+                { to: "/courses", label: "Courses", icon: CompassIcon },
+                ...(user.role === "STUDENT" ? [{ to: "/my-learning", label: "My Learning", icon: BookOpenIcon }] : []),
+            ];
 
     const handleLogout = async () => {
         setOpen(false);
@@ -66,39 +65,29 @@ const Navbar = () => {
     return (
         <header className="sticky top-0 z-40 w-full bg-white border-b border-zinc-200">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-
                 {/* Logo */}
-                <Link
-                    to="/"
-                    className="flex items-center gap-3 text-2xl font-medium"
-                >
-                    <img
-                        className="h-7"
-                        src="/logo.svg"
-                        alt="Logo"
-                    />
+                <Link to="/" className="flex items-center gap-3 text-2xl font-medium">
+                    <img className="h-7" src="/logo.svg" alt="Logo" />
                     <p>Eduvia</p>
                 </Link>
 
                 {/* Navigation */}
-                <nav className="hidden sm:flex items-center gap-1">
-                    {navItems.map((item) => (
-                        <Link key={item.to} to={item.to} className="nav-link">
-                            {item.label}
-                        </Link>
-                    ))}
-                </nav>
+                {navItems.length > 0 && (
+                    <nav className="hidden sm:flex items-center gap-1">
+                        {navItems.map((item) => (
+                            <Link key={item.to} to={item.to} className="nav-link">
+                                {item.label}
+                            </Link>
+                        ))}
+                    </nav>
+                )}
 
                 {/* Right Side */}
                 <div className="flex items-center gap-2">
-
                     {isLoading ? (
                         <div className="w-9 h-9 rounded-full bg-zinc-100 animate-pulse" aria-hidden="true" />
                     ) : user ? (
-                        <div
-                            ref={menuRef}
-                            className="relative"
-                        >
+                        <div ref={menuRef} className="relative">
                             {/* Avatar */}
                             <button
                                 type="button"
@@ -117,17 +106,10 @@ const Navbar = () => {
                             {/* Dropdown */}
                             {open && (
                                 <div className="dropdown-menu">
-
                                     {/* User Information */}
                                     <div className="px-4 py-3 border-b border-zinc-100">
-                                        <p className="text-sm font-semibold text-zinc-900 truncate">
-                                            {fullName}
-                                        </p>
-
-                                        <p className="text-xs text-zinc-400 truncate mt-0.5">
-                                            {user.email}
-                                        </p>
-
+                                        <p className="text-sm font-semibold text-zinc-900 truncate">{fullName}</p>
+                                        <p className="text-xs text-zinc-400 truncate mt-0.5">{user.email}</p>
                                         <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-100 text-primary text-[10px] font-medium">
                                             {ROLE_LABEL[user.role]}
                                         </span>
@@ -151,13 +133,8 @@ const Navbar = () => {
 
                                     {/* Sign Out */}
                                     <div className="p-1.5 border-t border-zinc-100">
-                                        <button
-                                            type="button"
-                                            onClick={handleLogout}
-                                            className="dropdown-item-danger"
-                                        >
+                                        <button type="button" onClick={handleLogout} className="dropdown-item-danger">
                                             <LogOutIcon className="w-3.5 h-3.5 text-rose-500" />
-
                                             <span>Sign Out</span>
                                         </button>
                                     </div>
@@ -166,7 +143,6 @@ const Navbar = () => {
                         </div>
                     ) : (
                         <>
-                            {/* Sign In */}
                             <button
                                 type="button"
                                 onClick={() => openModal("login")}
@@ -175,12 +151,7 @@ const Navbar = () => {
                                 Sign In
                             </button>
 
-                            {/* Get Started */}
-                            <button
-                                type="button"
-                                onClick={() => openModal("register")}
-                                className="btn-primary-sm"
-                            >
+                            <button type="button" onClick={() => openModal("register")} className="btn-primary-sm">
                                 Get Started
                             </button>
                         </>
@@ -189,6 +160,6 @@ const Navbar = () => {
             </div>
         </header>
     );
-}
+};
 
-export default Navbar
+export default Navbar;

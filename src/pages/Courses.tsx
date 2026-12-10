@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { BookOpenIcon, SearchIcon } from "lucide-react";
+import CategoryFilter from "../components/course/CategoryFilter";
 import CourseCard from "../components/CourseCard";
 import { api, getApiError } from "../lib/api";
 import { useAuthStore } from "../stores/useAuthStore";
@@ -42,10 +43,17 @@ const Courses = () => {
         };
     }, [authLoading, userId]);
 
+    // عدد الكورسات في كل تصنيف
+    const counts = useMemo(() => {
+        const result: Record<string, number> = { All: allCourses.length };
+        for (const c of allCourses) result[c.category] = (result[c.category] ?? 0) + 1;
+        return result;
+    }, [allCourses]);
+
     // بنعرض بس التصنيفات اللي فيها كورسات
     const categories = useMemo(
-        () => ["All", ...categoryList.filter((cat) => allCourses.some((c) => c.category === cat))],
-        [categoryList, allCourses],
+        () => ["All", ...categoryList.filter((cat) => counts[cat] > 0)],
+        [categoryList, counts],
     );
 
     const courses = useMemo(() => {
@@ -85,21 +93,7 @@ const Courses = () => {
                 </div>
 
                 {/* Category list */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-6">
-                    {categories.map((cat) => {
-                        const count = cat === "All" ? allCourses.length : allCourses.filter((c) => c.category === cat).length;
-                        const isSelected = category === cat;
-
-                        return (
-                            <button key={cat} type="button" onClick={() => setCategory(cat)} className={`px-3 py-1.5 rounded text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${isSelected ? "bg-primary text-white" : "bg-zinc-50 text-secondary/80 hover:bg-secondary/5 hover:text-secondary border border-zinc-200"}`}>
-                                <span>{cat}</span>
-                                <span className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${isSelected ? "bg-white/20 text-white" : "bg-secondary/15 text-secondary/80"}`}>
-                                    {count}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
+                <CategoryFilter categories={categories} selected={category} counts={counts} onSelect={setCategory} />
 
                 {/* Course Grid */}
                 {isLoading ? (
