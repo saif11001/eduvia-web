@@ -5,9 +5,11 @@ import { ArrowLeftIcon, BookOpenIcon, UsersIcon } from "lucide-react";
 import CourseCurriculumList from "../components/course/CourseCurriculumList";
 import CourseEnrollCard from "../components/course/CourseEnrollCard";
 import CoursePreviewModal from "../components/course/CoursePreviewModal";
+import CourseReviews from "../components/course/CourseReviews";
+import Stars from "../components/Stars";
 import { api, getApiError } from "../lib/api";
 import { useAuthStore } from "../stores/useAuthStore";
-import type { CourseDetail, PreviewVideo } from "../types/course";
+import type { CourseDetail, PreviewVideo, RatingSummary } from "../types/course";
 
 const CourseDetails = () => {
     const { id } = useParams<{ id: string }>();
@@ -16,6 +18,7 @@ const CourseDetails = () => {
     const authLoading = useAuthStore((s) => s.isLoading);
     const openModal = useAuthStore((s) => s.openModal);
     const [course, setCourse] = useState<CourseDetail | null>(null);
+    const [ratingSummary, setRatingSummary] = useState<RatingSummary>({ averageRating: null, reviewsCount: 0 });
     const [loading, setLoading] = useState(true);
     const [enrolling, setEnrolling] = useState(false);
     const [previewVideo, setPreviewVideo] = useState<PreviewVideo | null>(null);
@@ -26,7 +29,9 @@ const CourseDetails = () => {
 
         api.get<{ course: CourseDetail }>(`/courses/${id}`)
             .then(({ data }) => {
-                if (!cancelled) setCourse(data.course);
+                if (cancelled) return;
+                setCourse(data.course);
+                setRatingSummary({ averageRating: data.course.averageRating, reviewsCount: data.course.reviewsCount });
             })
             .catch((error) => {
                 if (cancelled) return;
@@ -115,10 +120,17 @@ const CourseDetails = () => {
 
                             <h1 className="text-2xl sm:text-4xl font-medium tracking-tight leading-tight font-urbanist">{course.title}</h1>
                             <p className="text-xs sm:text-sm text-secondary/80 leading-relaxed max-w-2xl">{course.description}</p>
-                            <div className="flex flex-wrap items-center gap-6 pt-3 text-sm text-secondary/80">
+                            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-sm text-secondary/80">
                                 <div>
                                     Instructor: <span className="text-secondary">{course.instructorName}</span>
                                 </div>
+                                {ratingSummary.reviewsCount > 0 && ratingSummary.averageRating !== null && (
+                                    <div className="flex items-center gap-1.5">
+                                        <Stars value={ratingSummary.averageRating} />
+                                        <span className="font-medium text-secondary tabular-nums">{ratingSummary.averageRating.toFixed(1)}</span>
+                                        <span className="tabular-nums">({ratingSummary.reviewsCount})</span>
+                                    </div>
+                                )}
                                 <div className="flex items-center gap-1.5">
                                     <BookOpenIcon className="w-3.5 h-3.5 text-primary" />
                                     <span>{course.lecturesCount} lessons</span>
@@ -128,13 +140,18 @@ const CourseDetails = () => {
                                     <span>{course.enrolledCount} enrolled</span>
                                 </div>
                             </div>
-                            <div className="max-w-3xl pt-15 pb-40">
+
+                            <div className="max-w-3xl pt-15">
                                 <h2 className="text-xl font-medium mb-1">Curriculum & Syllabus</h2>
                                 <p className="text-xs text-secondary/65 mb-6">
                                     {course.sections.length} {course.sections.length === 1 ? "section" : "sections"} • {course.lecturesCount} lectures
                                 </p>
 
                                 <CourseCurriculumList courseId={course.id} sections={course.sections} isEnrolled={course.isEnrolled} onPreview={setPreviewVideo} />
+                            </div>
+
+                            <div className="max-w-3xl pt-12 pb-40">
+                                <CourseReviews courseId={course.id} onSummaryChange={setRatingSummary} />
                             </div>
                         </div>
 

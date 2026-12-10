@@ -52,7 +52,12 @@ export interface PublicSection {
     lectures: PublicLecture[];
 }
 
-export interface CourseSummary {
+export interface RatingSummary {
+    averageRating: number | null;
+    reviewsCount: number;
+}
+
+export interface CourseSummary extends RatingSummary {
     id: string;
     title: string;
     description: string;
@@ -68,7 +73,7 @@ export interface CourseSummary {
     progressPercentage?: number;
 }
 
-export interface CourseDetail {
+export interface CourseDetail extends RatingSummary {
     id: string;
     title: string;
     description: string;
@@ -104,4 +109,22 @@ export interface LearnCourse extends CourseProgress {
     thumbnail: string | null;
     instructorName: string;
     sections: InstructorSection[];
+}
+
+export interface Review {
+    id: string;
+    rating: number;
+    comment: string | null;
+    createdAt: string;
+    updatedAt: string;
+    userName: string;
+    avatar: string | null;
+    isMine: boolean;
+}
+
+export interface ReviewsData extends RatingSummary {
+    reviews: Review[];
+    myReview: Review | null;
+    distribution: Record<number, number>;
+    canReview: boolean;
 }

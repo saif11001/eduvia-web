@@ -1,4 +1,4 @@
-import { BookOpenIcon } from "lucide-react";
+import { BookOpenIcon, StarIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CourseSummary } from "../types/course";
 
@@ -42,6 +42,14 @@ const CourseCard = ({ course }: CourseCardProps) => {
                         <p className="text-xs font-medium text-secondary/65 mb-1.5">{course.instructorName}</p>
                         <h3 className="course-card-title">{course.title}</h3>
                         <p className="text-xs text-secondary/65 line-clamp-2 leading-relaxed">{course.description}</p>
+
+                        {course.reviewsCount > 0 && course.averageRating !== null && (
+                            <div className="flex items-center gap-1 mt-3 text-xs text-secondary/65">
+                                <StarIcon className="size-3.5 fill-amber-400 text-amber-400" />
+                                <span className="font-semibold text-secondary tabular-nums">{course.averageRating.toFixed(1)}</span>
+                                <span className="tabular-nums">({course.reviewsCount})</span>
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="p-5 border-t border-zinc-100 mt-auto flex items-center justify-between">
