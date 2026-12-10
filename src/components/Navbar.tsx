@@ -1,8 +1,22 @@
-import { BookOpenIcon, CompassIcon, LayoutDashboardIcon, LogOutIcon } from "lucide-react";
+import { BookOpenIcon, CompassIcon, LayoutDashboardIcon, LogOutIcon, UserIcon, type LucideIcon } from "lucide-react";
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuthStore } from "../stores/useAuthStore";
+import type { Role } from "../types/user";
+
+interface NavItem {
+    to: string;
+    label: string;
+    mobileLabel?: string;
+    icon: LucideIcon;
+}
+
+const ROLE_LABEL: Record<Role, string> = {
+    STUDENT: "Student",
+    INSTRUCTOR: "Instructor",
+    ADMIN: "Admin",
+};
 
 const Navbar = () => {
     const user = useAuthStore((s) => s.user);
@@ -29,8 +43,17 @@ const Navbar = () => {
         };
     }, [open]);
 
-    const isInstructor = user?.role === "INSTRUCTOR" || user?.role === "ADMIN";
+    const isInstructor = user?.role === "INSTRUCTOR";
     const fullName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
+
+    // الروابط حسب حالة المستخدم: زائر، طالب، مدرس
+    const navItems: NavItem[] = [
+        { to: "/courses", label: "Courses", icon: CompassIcon },
+        ...(isInstructor
+            ? [{ to: "/instructor", label: "Instructor", mobileLabel: "Instructor Panel", icon: LayoutDashboardIcon }]
+            : []),
+        ...(user ? [{ to: "/my-learning", label: "My Learning", icon: BookOpenIcon }] : []),
+    ];
 
     const handleLogout = async () => {
         setOpen(false);
@@ -38,17 +61,6 @@ const Navbar = () => {
         navigate("/");
         await logout();
         toast.success("Signed out");
-    };
-
-    const navLink = (path: string, label: string) => {
-        return (
-            <Link
-                to={path}
-                className="nav-link"
-            >
-                {label}
-            </Link>
-        );
     };
 
     return (
@@ -69,13 +81,13 @@ const Navbar = () => {
                 </Link>
 
                 {/* Navigation */}
-                {user && (
-                    <nav className="hidden sm:flex items-center gap-1">
-                        {navLink("/courses", "Courses")}
-                        {navLink("/my-learning", "My Learning")}
-                        {isInstructor && navLink("/instructor", "Instructor")}
-                    </nav>
-                )}
+                <nav className="hidden sm:flex items-center gap-1">
+                    {navItems.map((item) => (
+                        <Link key={item.to} to={item.to} className="nav-link">
+                            {item.label}
+                        </Link>
+                    ))}
+                </nav>
 
                 {/* Right Side */}
                 <div className="flex items-center gap-2">
@@ -115,24 +127,26 @@ const Navbar = () => {
                                         <p className="text-xs text-zinc-400 truncate mt-0.5">
                                             {user.email}
                                         </p>
+
+                                        <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-100 text-primary text-[10px] font-medium">
+                                            {ROLE_LABEL[user.role]}
+                                        </span>
                                     </div>
 
                                     {/* Menu Items */}
                                     <div className="p-1.5">
-                                        <Link to={"/courses"} onClick={() => setOpen(false)} className="sm:hidden dropdown-item">
-                                            <CompassIcon className="w-3.5 h-3.5 text-secondary/45" />
-                                            Courses
+                                        <Link to="/profile" onClick={() => setOpen(false)} className="dropdown-item">
+                                            <UserIcon className="w-3.5 h-3.5 text-secondary/45" />
+                                            Profile
                                         </Link>
-                                        <Link to={"/my-learning"} onClick={() => setOpen(false)} className="sm:hidden dropdown-item">
-                                            <BookOpenIcon className="w-3.5 h-3.5 text-secondary/45" />
-                                            My Learning
-                                        </Link>
-                                        {isInstructor && (
-                                            <Link to={"/instructor"} onClick={() => setOpen(false)} className="sm:hidden dropdown-item">
-                                                <LayoutDashboardIcon className="w-3.5 h-3.5 text-secondary/45" />
-                                                Instructor Panel
+
+                                        {/* روابط التنقل بتظهر هنا على الموبايل بس */}
+                                        {navItems.map((item) => (
+                                            <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="sm:hidden dropdown-item">
+                                                <item.icon className="w-3.5 h-3.5 text-secondary/45" />
+                                                {item.mobileLabel ?? item.label}
                                             </Link>
-                                        )}
+                                        ))}
                                     </div>
 
                                     {/* Sign Out */}
