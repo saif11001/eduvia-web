@@ -9,12 +9,11 @@ interface CourseEnrollCardProps {
     onPreview: (video: PreviewVideo) => void;
 }
 
-const DUMMY_FEATURES = [
+const FEATURES = [
     "Full lifetime access",
     "Access on mobile and desktop",
-    "Certificate of completion",
-    "30-day money-back guarantee",
-    "Downloadable resources",
+    "Track your progress lesson by lesson",
+    "Learn at your own pace",
 ];
 
 const CourseEnrollCard = ({ course, enrolling, onEnroll, onPreview }: CourseEnrollCardProps) => {
@@ -55,7 +54,7 @@ const CourseEnrollCard = ({ course, enrolling, onEnroll, onPreview }: CourseEnro
                 </button>
 
                 <ul className="mt-4 space-y-2 text-xs text-secondary/80">
-                    {DUMMY_FEATURES.map((text) => (
+                    {FEATURES.map((text) => (
                         <li key={text} className="flex items-center gap-2">
                             <CheckIcon className="w-3.5 h-3.5 text-primary" />
                             {text}

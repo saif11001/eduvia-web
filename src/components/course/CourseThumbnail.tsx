@@ -2,12 +2,12 @@ import { useState } from "react";
 import { BookOpenIcon } from "lucide-react";
 
 const GRADIENTS = [
-    "from-indigo-500 to-violet-500",
-    "from-sky-500 to-cyan-500",
-    "from-emerald-500 to-teal-500",
-    "from-amber-500 to-orange-500",
-    "from-rose-500 to-pink-500",
-    "from-fuchsia-500 to-purple-500",
+    "from-blue-900 to-blue-700",
+    "from-slate-800 to-slate-600",
+    "from-indigo-950 to-blue-800",
+    "from-sky-900 to-blue-700",
+    "from-blue-950 to-slate-700",
+    "from-cyan-900 to-blue-800",
 ];
 
 // نفس التصنيف دايماً ياخد نفس اللون
@@ -44,7 +44,7 @@ const CourseThumbnail = ({ src, title, category, className = "" }: CourseThumbna
             aria-label={title}
             className={`w-full h-full flex items-center justify-center text-white bg-linear-to-br ${gradientFor(category)} ${className}`}
         >
-            <BookOpenIcon className="size-8" />
+            <BookOpenIcon className="size-8 text-accent" />
         </div>
     );
 };

@@ -36,7 +36,7 @@ const App = () => {
   }, [location.search, location.pathname, navigate]);
 
   return (
-    <div className={`flex flex-col bg-white font-urbanist ${isPlayer ? "h-screen overflow-hidden" : "min-h-screen"}`}>
+    <div className={`flex flex-col bg-white ${isPlayer ? "h-screen overflow-hidden" : "min-h-screen"}`}>
       <Toaster position="bottom-right" />
 
       <AuthModal />

@@ -44,7 +44,7 @@ const LessonList = ({ sections, currentId, completedIds, percent, onSelect }: Le
                                         key={lecture.id}
                                         type="button"
                                         onClick={() => onSelect(lecture.id)}
-                                        className={`w-full flex items-start gap-2.5 p-2.5 rounded-lg text-left text-xs transition ${active ? "bg-indigo-50 text-primary" : "hover:bg-secondary/5"}`}
+                                        className={`w-full flex items-start gap-2.5 p-2.5 rounded-lg text-left text-xs transition ${active ? "bg-primary/5 text-primary" : "hover:bg-secondary/5"}`}
                                     >
                                         {done ? (
                                             <span className="mt-0.5 size-4 shrink-0 rounded-full bg-primary text-white flex items-center justify-center">
@@ -225,7 +225,7 @@ const CoursePlayer = () => {
 
             {/* Mobile sidebar */}
             {mobileOpen && (
-                <div className="fixed inset-0 z-50 flex justify-end bg-secondary/40 lg:hidden" onClick={() => setMobileOpen(false)}>
+                <div className="fixed inset-0 z-50 flex justify-end bg-primary-dark/50 lg:hidden" onClick={() => setMobileOpen(false)}>
                     <div className="player-sidebar-mobile-overlay" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-sm font-semibold">Lessons</span>

@@ -1,9 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
-    --font-urbanist: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --color-primary: #4f39f6;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+
+    --color-primary: #1e3a8a;
+    --color-primary-dark: #172554;
+    --color-accent: #eab308;
+    --color-accent-dark: #ca8a04;
     --color-secondary: #27272a;
 }
 
@@ -18,16 +23,21 @@ html {
 }
 
 ::selection {
-    background-color: #ecfdf5;
-    color: #065f46;
+    background-color: #fef9c3;
+    color: #172554;
 }
 
 body {
-    font-family: var(--font-urbanist);
+    font-family: var(--font-sans);
     background-color: #ffffff;
     color: #0f172a;
     overflow-x: hidden;
     margin: 0;
+}
+
+h1,
+h2 {
+    font-family: var(--font-heading);
 }
 
 button:hover {
@@ -40,23 +50,24 @@ button:hover {
 
 /* --- Buttons --- */
 .btn-primary {
-    @apply w-full py-2.5 mt-2 rounded-lg bg-primary text-white font-semibold text-xs transition disabled:opacity-50;
+    @apply w-full py-2.5 mt-2 rounded-lg bg-primary hover:bg-primary-dark text-white font-semibold text-xs transition disabled:opacity-50;
 }
 
 .btn-primary-sm {
-    @apply px-4 py-1.5 rounded-md bg-primary text-white text-xs font-medium transition cursor-pointer;
+    @apply px-4 py-1.5 rounded-md bg-primary hover:bg-primary-dark text-white text-xs font-medium transition cursor-pointer;
 }
 
 .btn-pill-primary {
-    @apply px-4 py-1.5 rounded-full bg-primary text-white text-xs font-semibold;
+    @apply px-4 py-1.5 rounded-full bg-primary hover:bg-primary-dark text-white text-xs font-semibold transition;
 }
 
+/* زرار Enroll هو الوحيد اللي بياخد اللون الذهبي */
 .btn-enroll {
-    @apply w-full py-2.5 my-4 rounded-full bg-primary text-white font-semibold text-xs transition disabled:opacity-50;
+    @apply w-full py-2.5 my-4 rounded-full bg-accent hover:bg-accent-dark text-primary-dark font-semibold text-xs transition disabled:opacity-50;
 }
 
 .btn-preview {
-    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 text-primary text-xs font-medium border border-indigo-100 hover:bg-indigo-100 transition;
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/5 text-primary text-xs font-medium border border-primary/15 hover:bg-primary/10 transition;
 }
 
 .btn-cancel {
@@ -64,7 +75,7 @@ button:hover {
 }
 
 .btn-save {
-    @apply px-5 py-1.5 rounded-full bg-primary text-white text-xs font-medium disabled:opacity-50 cursor-pointer;
+    @apply px-5 py-1.5 rounded-full bg-primary hover:bg-primary-dark text-white text-xs font-medium disabled:opacity-50 cursor-pointer transition;
 }
 
 .btn-upload {
@@ -76,7 +87,7 @@ button:hover {
 }
 
 .btn-cta-primary {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-xs font-semibold transition cursor-pointer;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-white text-xs font-semibold transition cursor-pointer;
 }
 
 .btn-cta-outline {
@@ -84,7 +95,7 @@ button:hover {
 }
 
 .btn-hero-primary {
-    @apply px-6 py-2.5 rounded-md bg-primary text-white text-xs font-semibold active:scale-95 transition cursor-pointer;
+    @apply px-6 py-2.5 rounded-md bg-primary hover:bg-primary-dark text-white text-xs font-semibold active:scale-95 transition cursor-pointer;
 }
 
 .btn-hero-outline {
@@ -92,7 +103,7 @@ button:hover {
 }
 
 .btn-reset-filters {
-    @apply mt-3.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-primary border border-indigo-200 text-xs font-semibold hover:bg-indigo-100 transition cursor-pointer;
+    @apply mt-3.5 px-3 py-1.5 rounded-lg bg-primary/5 text-primary border border-primary/20 text-xs font-semibold hover:bg-primary/10 transition cursor-pointer;
 }
 
 .btn-icon-subtle {
@@ -108,7 +119,7 @@ button:hover {
 }
 
 .btn-lessons-toggle {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 text-primary border border-indigo-100 text-xs font-semibold cursor-pointer;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/5 text-primary border border-primary/15 text-xs font-semibold cursor-pointer;
 }
 
 .btn-nav-prev {
@@ -116,15 +127,15 @@ button:hover {
 }
 
 .btn-nav-next {
-    @apply w-8 h-8 rounded-full flex items-center justify-center bg-primary text-white disabled:opacity-40 transition;
+    @apply w-8 h-8 rounded-full flex items-center justify-center bg-primary hover:bg-primary-dark text-white disabled:opacity-40 transition;
 }
 
 .btn-create-course {
-    @apply inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-4 text-xs font-medium text-white transition;
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark px-4 text-xs font-medium text-white transition;
 }
 
 .btn-first-course {
-    @apply mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white transition;
+    @apply mt-5 inline-flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-dark px-4 py-2.5 text-xs font-semibold text-white transition;
 }
 
 .btn-browse-all {
@@ -187,7 +198,7 @@ button:hover {
 }
 
 .avatar-btn {
-    @apply size-9 rounded-full bg-indigo-50 border border-indigo-200 text-primary hover:bg-indigo-100 font-semibold text-xs flex items-center justify-center transition cursor-pointer;
+    @apply size-9 rounded-full bg-primary/5 border border-primary/20 text-primary hover:bg-primary/10 font-semibold text-xs flex items-center justify-center transition cursor-pointer;
 }
 
 .dropdown-menu {
@@ -204,7 +215,7 @@ button:hover {
 
 /* --- Modals --- */
 .modal-backdrop {
-    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/40;
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-dark/50;
     animation: fadeIn 0.15s ease-out;
 }
 
@@ -248,7 +259,7 @@ button:hover {
 }
 
 .badge-category {
-    @apply px-3.5 py-1 text-xs font-medium rounded-full bg-indigo-50 text-primary border border-indigo-200;
+    @apply px-3.5 py-1 text-xs font-medium rounded-full bg-primary/5 text-primary border border-primary/20;
 }
 
 .badge-level {

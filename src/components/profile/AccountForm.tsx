@@ -62,7 +62,7 @@ const AccountForm = ({ user }: { user: User }) => {
     return (
         <form onSubmit={handleSubmit} className="space-y-5">
             <div className="flex items-center gap-4">
-                <div className="size-20 rounded-full overflow-hidden bg-indigo-50 border border-indigo-200 text-primary flex items-center justify-center text-2xl font-semibold shrink-0">
+                <div className="size-20 rounded-full overflow-hidden bg-primary/5 border border-primary/20 text-primary flex items-center justify-center text-2xl font-semibold shrink-0">
                     {shownAvatar ? (
                         <img src={shownAvatar} alt="" className="w-full h-full object-cover" />
                     ) : (

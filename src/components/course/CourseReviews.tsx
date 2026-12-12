@@ -162,7 +162,7 @@ const CourseReviews = ({ courseId, onSummaryChange }: CourseReviewsProps) => {
             <div className="space-y-5">
                 {data.reviews.map((review) => (
                     <div key={review.id} className="flex gap-3">
-                        <div className="size-9 rounded-full overflow-hidden bg-indigo-50 border border-indigo-100 text-primary flex items-center justify-center text-xs font-semibold shrink-0">
+                        <div className="size-9 rounded-full overflow-hidden bg-primary/5 border border-primary/15 text-primary flex items-center justify-center text-xs font-semibold shrink-0">
                             {review.avatar ? (
                                 <img src={review.avatar} alt="" className="w-full h-full object-cover" />
                             ) : (

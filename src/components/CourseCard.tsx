@@ -64,7 +64,7 @@ const CourseCard = ({ course }: CourseCardProps) => {
                     <div className="flex items-center gap-3">
                         <div>
                             {isFree ? (
-                                <span className="text-xs font-semibold text-primary uppercase tracking-wider">Free</span>
+                                <span className="px-2 py-0.5 rounded-full bg-accent/20 text-primary-dark text-[10px] font-bold uppercase tracking-wider">Free</span>
                             ) : (
                                 <span className="text-sm font-medium tabular-nums">${course.price}</span>
                             )}

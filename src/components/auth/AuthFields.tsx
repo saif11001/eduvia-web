@@ -19,7 +19,7 @@ export const TextField = ({ id, label, icon: Icon, trailing, labelAside, ...prop
         </div>
         <div className="group relative">
             {Icon && (
-                <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 size-[18px] text-secondary/40 group-focus-within:text-primary pointer-events-none" />
+                <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4.5 text-secondary/40 group-focus-within:text-primary pointer-events-none" />
             )}
             <input
                 id={id}
@@ -63,7 +63,7 @@ export const PasswordField = ({ id, value, onChange, isNew = false, labelAside }
                     aria-label={show ? "Hide password" : "Show password"}
                     className="p-1.5 rounded-md text-secondary/45 hover:text-secondary cursor-pointer"
                 >
-                    {show ? <EyeOffIcon className="size-[18px]" /> : <EyeIcon className="size-[18px]" />}
+                    {show ? <EyeOffIcon className="size-4.5" /> : <EyeIcon className="size-4.5" />}
                 </button>
             }
         />
@@ -74,7 +74,7 @@ export const SubmitButton = ({ loading, children }: { loading: boolean; children
     <button
         type="submit"
         disabled={loading}
-        className="w-full mt-1 py-3 rounded-xl bg-primary text-white text-[15px] font-semibold flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition disabled:opacity-60 disabled:active:scale-100 cursor-pointer disabled:cursor-default"
+        className="w-full mt-1 py-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-[15px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-60 disabled:active:scale-100 cursor-pointer disabled:cursor-default"
     >
         {loading && <span className="size-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />}
         {loading ? "Please wait..." : children}

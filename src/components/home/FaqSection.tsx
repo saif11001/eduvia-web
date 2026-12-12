@@ -41,8 +41,8 @@ const FaqSection = () => {
                 <div className="w-full max-w-3xl">
 
                     <div className="text-center mb-12">
-                        <p className="text-sm font-medium tracking-wider text-slate-900 mb-2">
-                            FAQ'S
+                        <p className="text-sm font-medium tracking-wider text-primary mb-2">
+                            FAQ
                         </p>
 
                         <h2 className="text-3xl font-medium text-zinc-800">
@@ -115,7 +115,7 @@ const FaqSection = () => {
 
                                 <div
                                     className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index
-                                        ? "max-h-40 opacity-100"
+                                        ? "max-h-60 opacity-100"
                                         : "max-h-0 opacity-0"
                                         }`}
                                 >
@@ -129,7 +129,6 @@ const FaqSection = () => {
                             </div>
                         ))}
                     </div>
-
                 </div>
             </div>
         </>

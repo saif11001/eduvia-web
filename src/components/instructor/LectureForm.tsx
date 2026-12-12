@@ -37,7 +37,7 @@ const LectureForm = ({ initial, onSubmit, onCancel }: LectureFormProps) => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="p-3 rounded-lg border border-indigo-100 bg-indigo-50/40 space-y-2.5">
+        <form onSubmit={handleSubmit} className="p-3 rounded-lg border border-primary/15 bg-primary/5 space-y-2.5">
             <input required maxLength={150} value={values.title} onChange={(e) => setValues({ ...values, title: e.target.value })} placeholder="Lecture title" className="field-input-sm" />
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">

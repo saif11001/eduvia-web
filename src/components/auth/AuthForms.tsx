@@ -81,7 +81,7 @@ export const LoginForm = ({ email, setEmail, onCodeSent }: EmailProps & CodeSent
 /* ---------------- Register ---------------- */
 
 const roleClass = (active: boolean) =>
-    `flex flex-col items-center gap-0.5 py-3 px-2 rounded-xl border cursor-pointer transition-colors ${active ? "border-primary bg-indigo-50 text-primary" : "border-zinc-200 bg-zinc-50 text-secondary/80 hover:border-zinc-300"}`;
+    `flex flex-col items-center gap-0.5 py-3 px-2 rounded-xl border cursor-pointer transition-colors ${active ? "border-primary bg-primary/5 text-primary" : "border-zinc-200 bg-zinc-50 text-secondary/80 hover:border-zinc-300"}`;
 
 interface RegisterFormProps extends EmailProps, CodeSentProps {
     role: SignupRole;

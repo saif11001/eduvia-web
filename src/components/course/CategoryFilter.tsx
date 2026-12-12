@@ -39,7 +39,7 @@ const CategoryFilter = ({ categories, selected, counts, onSelect }: CategoryFilt
             <div
                 ref={listRef}
                 onScroll={updateArrows}
-                className="flex-1 flex items-center gap-2 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex-1 flex items-center gap-2 overflow-x-auto scroll-smooth scrollbar-none [&::-webkit-scrollbar]:hidden"
             >
                 {categories.map((cat) => {
                     const isSelected = selected === cat;

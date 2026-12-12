@@ -118,7 +118,7 @@ const CourseDetails = () => {
                                 <span className="badge-level">{course.level}</span>
                             </div>
 
-                            <h1 className="text-2xl sm:text-4xl font-medium tracking-tight leading-tight font-urbanist">{course.title}</h1>
+                            <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight leading-tight">{course.title}</h1>
                             <p className="text-xs sm:text-sm text-secondary/80 leading-relaxed max-w-2xl">{course.description}</p>
                             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-sm text-secondary/80">
                                 <div>

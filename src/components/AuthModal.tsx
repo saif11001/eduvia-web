@@ -43,19 +43,19 @@ const AuthModalContent = () => {
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/40"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-dark/50"
             onMouseDown={(e) => {
                 if (e.target === e.currentTarget) closeModal();
             }}
         >
             <div
-                className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl border border-zinc-200 bg-linear-to-br from-white via-white to-indigo-50"
+                className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl border border-zinc-200 bg-white"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="auth-title"
             >
-                {/* شريط متدرج فوق */}
-                <div className="h-1 w-full bg-linear-to-r from-primary via-violet-500 to-pink-400" />
+                {/* شريط Navy وذهبي فوق */}
+                <div className="h-1 w-full bg-linear-to-r from-primary via-primary to-accent" />
 
                 <div className="p-7 sm:p-8">
                     <button
@@ -67,7 +67,7 @@ const AuthModalContent = () => {
                         <XIcon className="size-5" />
                     </button>
 
-                    <div className="mx-auto mb-4 size-12 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+                    <div className="mx-auto mb-4 size-12 rounded-full bg-primary/5 border border-primary/15 flex items-center justify-center">
                         <img src="/logo.svg" alt="Eduvia" className="size-6" />
                     </div>
 

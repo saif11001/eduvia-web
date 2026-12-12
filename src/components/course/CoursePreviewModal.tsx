@@ -31,7 +31,7 @@ const CoursePreviewModal = ({ previewVideo, onClose }: CoursePreviewModalProps) 
     if (!previewVideo) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60" role="presentation">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-dark/60" role="presentation">
             <div role="dialog" aria-modal="true" aria-labelledby="preview-title" className="relative w-full max-w-3xl rounded-xl bg-white overflow-hidden border border-zinc-200">
                 <div className="flex items-center justify-between p-3.5 border-b border-zinc-100 bg-[#f8fafc]">
                     <span id="preview-title" className="text-xs font-semibold text-secondary">
