@@ -77,9 +77,9 @@ const App = () => {
           <Route path="/learn/:id" element={<ProtectedRoute><CoursePlayer /></ProtectedRoute>} />
           <Route path="/my-learning" element={<ProtectedRoute><MyLearning /></ProtectedRoute>} />
           <Route path="/reset-password" element={<ResetPassword />} />
-          <Route path="/instructor" element={<ProtectedRoute roles={["INSTRUCTOR", "ADMIN"]}><InstructorPanel /></ProtectedRoute>} />
-          <Route path="/instructor/editor" element={<ProtectedRoute roles={["INSTRUCTOR", "ADMIN"]}><CourseEditor /></ProtectedRoute>} />
-          <Route path="/instructor/editor/:id" element={<ProtectedRoute roles={["INSTRUCTOR", "ADMIN"]}><CourseEditor /></ProtectedRoute>} />
+          <Route path="/instructor" element={<ProtectedRoute roles={["INSTRUCTOR"]}><InstructorPanel /></ProtectedRoute>} />
+          <Route path="/instructor/editor" element={<ProtectedRoute roles={["INSTRUCTOR"]}><CourseEditor /></ProtectedRoute>} />
+          <Route path="/instructor/editor/:id" element={<ProtectedRoute roles={["INSTRUCTOR"]}><CourseEditor /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         </Routes>
       </main>
