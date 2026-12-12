@@ -143,7 +143,7 @@ const Navbar = () => {
 
                             {/* Dropdown */}
                             {open && (
-                                <div className="dropdown-menu shadow-xl shadow-primary-dark/10 [animation:fadeIn_0.15s_ease-out]">
+                                <div className="dropdown-menu shadow-xl shadow-primary-dark/10 animate-[fadeIn_0.15s_ease-out]">
                                     {/* User Information */}
                                     <div className="rounded-lg bg-primary/5 px-3 py-2.5 mb-1">
                                         <p className="text-sm font-semibold text-zinc-900 truncate">{fullName}</p>
