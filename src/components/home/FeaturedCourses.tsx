@@ -20,6 +20,7 @@ const FeaturedCourses = () => {
                 if (!cancelled) setCourses(data.courses.slice(0, 3));
             })
             .catch(() => {
+                // لو فيه خطأ السيكشن بيتخفى بس
             });
 
         return () => {
@@ -30,31 +31,35 @@ const FeaturedCourses = () => {
     if (courses.length === 0) return null;
 
     return (
-        <div>
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-                <div className="mb-8">
-                    <h2 className="text-xl sm:text-2xl font-medium tracking-tight">Featured Courses</h2>
-                    <p className="text-xs sm:text-sm text-secondary/80 mt-1">
+        <section className="bg-white py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="mb-12 text-center">
+                    <h2 className="inline-block text-3xl sm:text-5xl font-semibold tracking-tight text-primary-dark">
+                        Featured Courses
+                        {/* خط ذهبي منحني تحت العنوان */}
+                        <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" className="block w-full h-3 sm:h-4 mt-1 text-accent">
+                            <path d="M4 12 C 70 3, 190 2, 296 9" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                        </svg>
+                    </h2>
+                    <p className="mt-3 text-sm sm:text-base text-secondary/70">
                         Curated masterclasses taught by top instructors
                     </p>
                 </div>
 
-                <div className="space-y-8">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {courses.map((course) => (
-                            <CourseCard key={course.id} course={course} />
-                        ))}
-                    </div>
-
-                    <div className="text-center pt-2">
-                        <Link to="/courses" className="btn-browse-all">
-                            <span>Browse All Courses</span>
-                            <ArrowRightIcon className="w-3.5 h-3.5 text-primary" />
-                        </Link>
-                    </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {courses.map((course) => (
+                        <CourseCard key={course.id} course={course} />
+                    ))}
                 </div>
-            </section>
-        </div>
+
+                <div className="text-center mt-10">
+                    <Link to="/courses" className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition-colors">
+                        <span>Browse All Courses</span>
+                        <ArrowRightIcon className="size-4 text-accent" />
+                    </Link>
+                </div>
+            </div>
+        </section>
     );
 };
 

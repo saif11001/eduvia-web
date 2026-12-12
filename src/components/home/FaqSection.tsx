@@ -36,102 +36,103 @@ const FaqSection = () => {
     };
 
     return (
-        <>
-            <div className="bg-[#FAFAFA] flex items-center justify-center py-12 px-4">
-                <div className="w-full max-w-3xl">
+        <div className="bg-white flex items-center justify-center py-12 px-4">
+            <div className="w-full max-w-3xl">
 
-                    <div className="text-center mb-12">
-                        <p className="text-sm font-medium tracking-wider text-primary mb-2">
-                            FAQ
-                        </p>
+                <div className="text-center mb-12">
+                    <p className="text-sm font-medium tracking-wider text-primary mb-2">
+                        FAQ
+                    </p>
 
-                        <h2 className="text-3xl font-medium text-zinc-800">
-                            Everything you need to know
-                        </h2>
-                    </div>
+                    <h2 className="inline-block text-3xl font-semibold text-primary-dark">
+                        Everything you need to know
+                        <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" className="block w-full h-3 mt-1 text-accent">
+                            <path d="M4 12 C 70 3, 190 2, 296 9" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                        </svg>
+                    </h2>
+                </div>
 
-                    <div className="space-y-4">
-                        {faqs.map((faq, index) => (
-                            <div key={index}>
+                <div className="space-y-4">
+                    {faqs.map((faq, index) => (
+                        <div key={index}>
 
-                                <div className="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+                            <div className="bg-white border border-zinc-200 rounded-lg overflow-hidden">
 
-                                    <button
-                                        onClick={() => toggleFAQ(index)}
-                                        className="w-full flex items-center justify-between p-4 text-left hover:bg-zinc-50 transition-colors"
-                                    >
-                                        <span className="text-sm text-zinc-800 pr-4">
-                                            {faq.question}
-                                        </span>
-
-                                        <span className="shrink-0">
-                                            {openIndex === index ? (
-                                                <div className="size-7 rounded-full bg-black/4 flex items-center justify-center cursor-pointer">
-
-                                                    <svg
-                                                        width="24"
-                                                        height="24"
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                    >
-                                                        <path
-                                                            d="m8.348 8.348 6.874 6.874m.001-6.874-6.875 6.874"
-                                                            stroke="#000"
-                                                            strokeOpacity=".4"
-                                                            strokeWidth="1.5"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                        />
-                                                    </svg>
-
-                                                </div>
-                                            ) : (
-                                                <div className="size-7 rounded-full bg-black/4 flex items-center justify-center cursor-pointer">
-
-                                                    <svg
-                                                        width="17"
-                                                        height="17"
-                                                        viewBox="0 0 17 17"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                    >
-                                                        <path
-                                                            d="M3.472 8.332h9.722M8.333 3.473v9.722"
-                                                            stroke="#000"
-                                                            strokeOpacity=".4"
-                                                            strokeWidth="1.5"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                        />
-                                                    </svg>
-
-                                                </div>
-                                            )}
-                                        </span>
-                                    </button>
-
-                                </div>
-
-                                <div
-                                    className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index
-                                        ? "max-h-60 opacity-100"
-                                        : "max-h-0 opacity-0"
-                                        }`}
+                                <button
+                                    onClick={() => toggleFAQ(index)}
+                                    className="w-full flex items-center justify-between p-4 text-left hover:bg-zinc-50 transition-colors"
                                 >
-                                    <div className="px-5 py-4">
-                                        <p className="text-sm font-light text-zinc-600 leading-relaxed">
-                                            {faq.answer}
-                                        </p>
-                                    </div>
-                                </div>
+                                    <span className="text-sm text-zinc-800 pr-4">
+                                        {faq.question}
+                                    </span>
+
+                                    <span className="shrink-0">
+                                        {openIndex === index ? (
+                                            <div className="size-7 rounded-full bg-black/4 flex items-center justify-center cursor-pointer">
+
+                                                <svg
+                                                    width="24"
+                                                    height="24"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="m8.348 8.348 6.874 6.874m.001-6.874-6.875 6.874"
+                                                        stroke="#000"
+                                                        strokeOpacity=".4"
+                                                        strokeWidth="1.5"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+
+                                            </div>
+                                        ) : (
+                                            <div className="size-7 rounded-full bg-black/4 flex items-center justify-center cursor-pointer">
+
+                                                <svg
+                                                    width="17"
+                                                    height="17"
+                                                    viewBox="0 0 17 17"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M3.472 8.332h9.722M8.333 3.473v9.722"
+                                                        stroke="#000"
+                                                        strokeOpacity=".4"
+                                                        strokeWidth="1.5"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+
+                                            </div>
+                                        )}
+                                    </span>
+                                </button>
 
                             </div>
-                        ))}
-                    </div>
+
+                            <div
+                                className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index
+                                    ? "max-h-60 opacity-100"
+                                    : "max-h-0 opacity-0"
+                                    }`}
+                            >
+                                <div className="px-5 py-4">
+                                    <p className="text-sm font-light text-zinc-600 leading-relaxed">
+                                        {faq.answer}
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    ))}
                 </div>
             </div>
-        </>
+        </div>
     );
 };
 

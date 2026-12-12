@@ -18,7 +18,7 @@ const HeroSection = () => {
 
 
             {/* Hero */}
-            <div className="flex flex-col-reverse gap-10 md:flex-row px-4 md:px-16 lg:px-24 xl:px-32 mt-10 md:mt-28">
+            <div className="flex flex-col-reverse gap-10 md:flex-row px-4 md:px-16 lg:px-24 xl:px-32 mt-6 md:mt-20">
                 <div className="max-md:text-center">
                     <h1 className="text-4xl md:text-6xl/[76px] font-semibold max-w-xl bg-linear-to-r from-primary-dark to-blue-500 text-transparent bg-clip-text">
                         Build Skills That Get You Hired
