@@ -6,6 +6,8 @@ import { api, getApiError } from "../../lib/api";
 import { useAuthStore } from "../../stores/useAuthStore";
 import type { RatingSummary, ReviewsData } from "../../types/course";
 
+const REVIEWS_PREVIEW = 5;
+
 interface CourseReviewsProps {
     courseId: string;
     onSummaryChange: (summary: RatingSummary) => void;
@@ -18,6 +20,7 @@ const CourseReviews = ({ courseId, onSummaryChange }: CourseReviewsProps) => {
     const [draftRating, setDraftRating] = useState(0);
     const [comment, setComment] = useState("");
     const [saving, setSaving] = useState(false);
+    const [showAll, setShowAll] = useState(false);
 
     const applyData = (next: ReviewsData) => {
         setData(next);
@@ -160,7 +163,7 @@ const CourseReviews = ({ courseId, onSummaryChange }: CourseReviewsProps) => {
             )}
 
             <div className="space-y-5">
-                {data.reviews.map((review) => (
+                {(showAll ? data.reviews : data.reviews.slice(0, REVIEWS_PREVIEW)).map((review) => (
                     <div key={review.id} className="flex gap-3">
                         <div className="size-9 rounded-full overflow-hidden bg-primary/5 border border-primary/15 text-primary flex items-center justify-center text-xs font-semibold shrink-0">
                             {review.avatar ? (
@@ -190,6 +193,16 @@ const CourseReviews = ({ courseId, onSummaryChange }: CourseReviewsProps) => {
                     </div>
                 ))}
             </div>
+
+            {data.reviews.length > REVIEWS_PREVIEW && (
+                <button
+                    type="button"
+                    onClick={() => setShowAll((v) => !v)}
+                    className="mt-5 mx-auto flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                >
+                    {showAll ? "Show less" : `Read more (${data.reviews.length - REVIEWS_PREVIEW} more)`}
+                </button>
+            )}
         </div>
     );
 };

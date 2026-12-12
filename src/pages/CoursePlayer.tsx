@@ -156,11 +156,11 @@ const CoursePlayer = () => {
                 <div className="max-w-5xl mx-auto p-4 sm:p-6">
                     <div className="flex items-center justify-between gap-3 mb-4">
                         <div className="min-w-0">
-                            <Link to="/my-learning" className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 hover:text-secondary transition">
-                                <ArrowLeftIcon className="w-3.5 h-3.5" />
+                            <Link to="/my-learning" className="back-link">
+                                <ArrowLeftIcon className="size-4" />
                                 My Learning
                             </Link>
-                            <h1 className="text-lg sm:text-xl font-medium tracking-tight truncate mt-1">{course.title}</h1>
+                            <h1 className="text-lg sm:text-xl font-medium tracking-tight truncate mt-3">{course.title}</h1>
                         </div>
                         <button type="button" onClick={() => setMobileOpen(true)} className="btn-lessons-toggle lg:hidden shrink-0">
                             <ListIcon className="size-3.5" />

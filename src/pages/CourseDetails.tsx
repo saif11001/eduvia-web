@@ -88,7 +88,7 @@ const CourseDetails = () => {
         return (
             <div className="max-w-7xl mx-auto px-4 py-20 text-center">
                 <h2 className="text-lg font-semibold mb-2">Course not found</h2>
-                <Link to="/courses" className="text-xs font-medium text-primary hover:underline">
+                <Link to="/courses" className="back-link">
                     Back to Catalog
                 </Link>
             </div>
@@ -99,9 +99,9 @@ const CourseDetails = () => {
         <div className="min-h-screen bg-white text-secondary">
             {/* Top Navigation Bar */}
             <div className="border-b border-zinc-100">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-                    <Link to="/courses" className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 hover:text-secondary transition">
-                        <ArrowLeftIcon className="w-3.5 h-3.5" />
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                    <Link to="/courses" className="back-link">
+                        <ArrowLeftIcon className="size-4" />
                         Back to Courses
                     </Link>
                 </div>

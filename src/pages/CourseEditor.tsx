@@ -63,8 +63,8 @@ const CourseEditor = () => {
         <div className="min-h-screen bg-white mb-20">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-8">
                 <div>
-                    <Link to="/instructor" className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 hover:text-secondary transition">
-                        <ArrowLeftIcon className="w-3.5 h-3.5" />
+                    <Link to="/instructor" className="back-link">
+                        <ArrowLeftIcon className="size-4" />
                         Back to Instructor Panel
                     </Link>
                     <h1 className="text-2xl font-medium tracking-tight text-secondary mt-3">

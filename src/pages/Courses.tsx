@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { BookOpenIcon, SearchIcon } from "lucide-react";
@@ -7,6 +7,8 @@ import CourseCard from "../components/CourseCard";
 import { api, getApiError } from "../lib/api";
 import { useAuthStore } from "../stores/useAuthStore";
 import type { CourseSummary } from "../types/course";
+
+const PAGE_SIZE = 9;
 
 const Courses = () => {
     const userId = useAuthStore((s) => s.user?.id);
@@ -17,6 +19,8 @@ const Courses = () => {
     const [isLoading, setLoading] = useState(true);
     const [search, setSearch] = useState(searchParams.get("search") || "");
     const [category, setCategory] = useState<string>(searchParams.get("category") || "All");
+    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+    const sentinelRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (authLoading) return;
@@ -70,6 +74,29 @@ const Courses = () => {
         });
     }, [allCourses, search, category]);
 
+    // لما البحث أو التصنيف يتغير نبدأ من أول 9 تاني
+    useEffect(() => {
+        setVisibleCount(PAGE_SIZE);
+    }, [search, category]);
+
+    const visibleCourses = courses.slice(0, visibleCount);
+    const hasMore = visibleCount < courses.length;
+
+    // لما المستخدم ينزل لآخر القائمة نحمّل 9 كورسات زيادة
+    useEffect(() => {
+        const node = sentinelRef.current;
+        if (!node || !hasMore) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) setVisibleCount((n) => n + PAGE_SIZE);
+            },
+            { rootMargin: "300px" },
+        );
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, [hasMore, visibleCount]);
+
     const handleReset = () => {
         setSearch("");
         setCategory("All");
@@ -103,11 +130,18 @@ const Courses = () => {
                         ))}
                     </div>
                 ) : courses.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {courses.map((course) => (
-                            <CourseCard key={course.id} course={course} />
-                        ))}
-                    </div>
+                    <>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {visibleCourses.map((course) => (
+                                <CourseCard key={course.id} course={course} />
+                            ))}
+                        </div>
+                        {hasMore && (
+                            <div ref={sentinelRef} className="flex justify-center py-10">
+                                <div className="w-7 h-7 border-3 border-primary border-t-transparent rounded-full animate-spin" />
+                            </div>
+                        )}
+                    </>
                 ) : (
                     <div className="text-center py-16 rounded-xl bg-[#f8fafc] border border-dashed border-zinc-200">
                         <BookOpenIcon className="w-10 h-10 text-secondary/45 mx-auto mb-2" />

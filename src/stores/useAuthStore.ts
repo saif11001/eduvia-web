@@ -15,6 +15,7 @@ export interface SignupInput {
 interface AuthState {
     user: User | null;
     isLoading: boolean;
+    loggingOut: boolean;
 
     modalOpen: boolean;
     modalMode: AuthModalMode;
@@ -38,6 +39,7 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()((set) => ({
     user: null,
     isLoading: true,
+    loggingOut: false,
 
     modalOpen: false,
     modalMode: "login",
@@ -92,10 +94,11 @@ export const useAuthStore = create<AuthState>()((set) => ({
     },
 
     logout: async () => {
+        set({ loggingOut: true });
         try {
             await api.post("/auth/logout");
         } finally {
-            set({ user: null });
+            set({ user: null, loggingOut: false });
         }
     },
 

@@ -4,6 +4,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuthStore } from "../stores/useAuthStore";
 import type { Role } from "../types/user";
+import { homeFor } from "../lib/roleHome";
 
 interface NavItem {
     to: string;
@@ -65,9 +66,10 @@ const Navbar = () => {
 
     const handleLogout = async () => {
         setOpen(false);
-        // نروح للرئيسية الأول عشان الصفحات المحمية ما تفتحش نافذة الدخول
+        // logout بيرفع علامة loggingOut فورًا، فنروح للرئيسية بعدها من غير ما الحماية تعترض
+        const done = logout();
         navigate("/");
-        await logout();
+        await done;
         toast.success("Signed out");
     };
 
@@ -80,7 +82,7 @@ const Navbar = () => {
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 {/* Logo */}
-                <Link to="/" className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-primary-dark font-heading">
+                <Link to={user ? homeFor(user.role) : "/"} className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-primary-dark font-heading">
                     <img className="h-7" src="/logo.svg" alt="" />
                     <p>
                         Eduvia<span className="text-accent">.</span>
