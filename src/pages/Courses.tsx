@@ -7,6 +7,7 @@ import CourseCard from "../components/CourseCard";
 import { api, getApiError } from "../lib/api";
 import { useAuthStore } from "../stores/useAuthStore";
 import type { CourseSummary } from "../types/course";
+import Loader from "../components/Loader";
 
 const PAGE_SIZE = 9;
 
@@ -124,11 +125,7 @@ const Courses = () => {
 
                 {/* Course Grid */}
                 {isLoading ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="h-72 rounded-xl bg-zinc-50 animate-pulse border border-zinc-200" />
-                        ))}
-                    </div>
+                    <Loader label="Loading courses..." />
                 ) : courses.length > 0 ? (
                     <>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

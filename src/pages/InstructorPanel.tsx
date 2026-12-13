@@ -5,6 +5,7 @@ import { BookOpenIcon, LayersIcon, PencilIcon, PlusIcon, Trash2Icon, UsersIcon }
 import { api, getApiError } from "../lib/api";
 import type { InstructorCourseSummary } from "../types/course";
 import CourseThumbnail from "../components/course/CourseThumbnail";
+import Loader from "../components/Loader";
 
 const InstructorPanel = () => {
     const [courses, setCourses] = useState<InstructorCourseSummary[]>([]);
@@ -62,11 +63,7 @@ const InstructorPanel = () => {
 
                 <div className="mt-8">
                     {loading ? (
-                        <div className="space-y-3">
-                            {[1, 2, 3].map((i) => (
-                                <div key={i} className="h-24 rounded-xl bg-zinc-50 animate-pulse border border-zinc-200" />
-                            ))}
-                        </div>
+                        <Loader label="Loading your courses..." />
                     ) : courses.length === 0 ? (
                         <div className="text-center py-16 rounded-xl bg-[#f8fafc] border border-dashed border-zinc-200">
                             <div className="empty-state-icon-wrap">

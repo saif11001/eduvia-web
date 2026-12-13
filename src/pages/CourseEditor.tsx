@@ -6,6 +6,7 @@ import { api, getApiError } from "../lib/api";
 import type { InstructorCourse } from "../types/course";
 import CourseDetailsForm from "../components/instructor/CourseDetailsForm";
 import CurriculumEditor from "../components/instructor/CurriculumEditor";
+import Loader from "../components/Loader";
 
 const CourseEditor = () => {
     const { id } = useParams<{ id: string }>();
@@ -50,14 +51,7 @@ const CourseEditor = () => {
         }
     };
 
-    if (loading) {
-        return (
-            <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-                <div className="w-10 h-10 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-                <p className="text-secondary/45 text-xs">Loading...</p>
-            </div>
-        );
-    }
+    if (loading) return <Loader />;
 
     return (
         <div className="min-h-screen bg-white mb-20">

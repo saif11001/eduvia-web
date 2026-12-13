@@ -5,6 +5,7 @@ import { BookOpenIcon } from "lucide-react";
 import CourseCard from "../components/CourseCard";
 import { api, getApiError } from "../lib/api";
 import type { CourseSummary } from "../types/course";
+import Loader from "../components/Loader";
 
 const MyLearning = () => {
     const [courses, setCourses] = useState<CourseSummary[]>([]);
@@ -30,11 +31,7 @@ const MyLearning = () => {
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
                 {loading ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="h-72 rounded-xl bg-zinc-50 animate-pulse border border-zinc-200" />
-                        ))}
-                    </div>
+                    <Loader label="Loading your courses..." />
                 ) : courses.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {courses.map((course) => (

@@ -5,6 +5,7 @@ import { ArrowLeftIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, ListIcon, 
 import VideoPlayer from "../components/VideoPlayer";
 import { api, getApiError } from "../lib/api";
 import type { CourseProgress, InstructorSection, LearnCourse } from "../types/course";
+import Loader from "../components/Loader";
 
 interface LessonListProps {
     sections: InstructorSection[];
@@ -139,14 +140,7 @@ const CoursePlayer = () => {
         }
     };
 
-    if (loading) {
-        return (
-            <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-                <div className="w-10 h-10 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-                <p className="text-secondary/45 text-xs">Loading classroom...</p>
-            </div>
-        );
-    }
+    if (loading) return <Loader label="Loading classroom..." />;
 
     if (!course) return null;
 

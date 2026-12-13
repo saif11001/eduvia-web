@@ -10,6 +10,7 @@ import Stars from "../components/Stars";
 import { api, getApiError } from "../lib/api";
 import { useAuthStore } from "../stores/useAuthStore";
 import type { CourseDetail, PreviewVideo, RatingSummary } from "../types/course";
+import Loader from "../components/Loader";
 
 const CourseDetails = () => {
     const { id } = useParams<{ id: string }>();
@@ -75,14 +76,7 @@ const CourseDetails = () => {
         }
     };
 
-    if (loading) {
-        return (
-            <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-                <div className="w-10 h-10 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-                <p className="text-secondary/45 text-xs">Loading course details...</p>
-            </div>
-        );
-    }
+    if (loading) return <Loader label="Loading course details..." />;
 
     if (!course) {
         return (
